@@ -9,7 +9,297 @@
 </head>
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play vinat1999.</tw-noscript></noscript></tw-story>
-<tw-storydata name="vinat1999" startnode="1" creator="Twine" creator-version="2.12.0" format="Harlowe" format-version="3.3.9" ifid="D51BFE8C-A224-4EEF-BFBA-950ED44044AE" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css"></style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="home" tags="" position="550,275" size="100,100">(align:&quot;=&gt;&lt;=&quot;)[=
+<tw-storydata name="vinat1999" startnode="1" creator="Twine" creator-version="2.12.0" format="Harlowe" format-version="3.3.9" ifid="D51BFE8C-A224-4EEF-BFBA-950ED44044AE" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alice&display=swap');
+
+
+/***************************
+    ROOT
+***************************/
+:root {
+    --bg: #000;
+    --bg2: #0b0b0b;
+    --text: #e0e0e0;
+    --shadow: hsla(0, 0%, 0%, 0.25);
+    --icon: #555353;
+    --grey: rgb(36, 36, 36);
+    --light: #505050;
+    --panel-glow: rgba(255,255,255,0.03);
+    --accent: #c9a86a;  /* warm-gold accent */
+    --scroll-bar-color: hsl(var(--hue-color), 12%, 90%);
+    --scroll-thumb-color: hsl(var(--hue-color), 12%, 75%);
+}
+
+/***************************
+    INTERFACE
+***************************/
+html {
+    font: 1.1em Montserrat, Freesans, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #111 0%, #000 70%);
+    color: var(--text);
+    height: 97%;
+    font-size: 1.2em;
+    overflow: hidden;
+}
+
+tw-sidebar {
+    display: none;
+}
+tw-story {
+    font: unset;
+    background-color: unset;
+    color: unset;
+}
+tw-expression[name*="input"] {
+    border: unset !important;
+}
+tw-expression[name*="input"] input:focus,
+tw-expression[name*="input"] textarea:focus {
+    outline: none;
+}
+tw-story textarea {
+    resize: both;
+}
+
+tw-passage {
+    overflow: auto;
+    height: calc(100vh - 9em);
+
+    padding: 3em 3.5em 3em 3.5em;
+    line-height: 1.85;
+    box-shadow: inset 0 0 25px rgba(255,255,255,0.03);
+    border-left: 1px solid rgba(255,255,255,0.04);
+    border-right: 1px solid rgba(255,255,255,0.04);
+  	background: radial-gradient(
+    circle at center,
+    rgba(180, 20, 20, 0.09) 0%,
+    rgba(180, 20, 20, 0.04) 28%,
+    rgba(0, 0, 0, 0) 70%
+);
+}
+
+#title {}
+#menu {}
+
+tw-icon {
+    margin: unset;
+    font-size:18px;
+}
+tw-icon[alt] {
+    opacity: 1;
+    color: var(--icon);
+}
+
+tw-dialog {
+    background: linear-gradient(180deg, #0c0c0c, #050505);
+    color: var(--text);
+    border: 1px solid #222;
+    box-shadow: 0 0 25px var(--panel-glow);
+}
+
+/***************************
+    MACROS
+***************************/
+
+tw-passage tw-link,
+#menu tw-link,
+tw-dialog-links tw-link {
+    color: #e0e0e0;
+    position: relative;
+    font-weight: bold;
+    transition: color 0.25s;
+}
+
+tw-passage tw-link:visited,
+#menu tw-link:visited,
+tw-dialog-links tw-link:visited {
+    color: #e0e0e0;
+}
+
+tw-passage tw-link:hover,
+#menu tw-link:hover,
+tw-dialog-links tw-link:hover {
+    color: #3f1313;
+}
+tw-passage tw-link::after,
+tw-dialog-links tw-link::after {
+    opacity: 0.6;
+    transition: opacity 0.25s;
+}
+tw-passage tw-link:hover::after {
+    opacity: 1;
+}
+
+tw-passage tw-link::before,
+tw-dialog-links tw-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0%;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+}
+tw-passage tw-link:hover::before,
+tw-dialog-links tw-link:hover::before {
+    width: 100%;
+}
+
+tw-dialog-links tw-link {
+    border: unset;
+}
+
+
+/***************************
+    TEXT STYLING
+***************************/
+h1, h2, h3, h4, h5, h6 { 
+    font-family: 'Alice', serif;
+}
+
+h1 {
+    text-align: center;
+    font-size: 200%;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    text-shadow: 0 0 5px rgba(255,255,255,0.12);
+}
+
+h2 {
+    text-align: right;
+    font-size: 150%;
+    opacity: 0.85;
+    font-style: italic;
+}
+
+h3 {
+    font-size: 125%;
+    font-weight: normal;
+    text-decoration: underline overline dotted 1px;
+    margin-left: 3em;
+}
+
+h4 {
+    text-decoration: underline;
+    font-weight: normal;
+    margin-left: 2em;
+}
+
+h5 {
+    font-size: 90%;
+    text-transform: lowercase;
+    margin-left: 1em;
+}
+
+h6 {
+    text-transform: lowercase;
+    text-shadow: 0px 0px 1px var(--grey);
+}
+
+tw-passage ul {
+    list-style: none;
+    text-align: left;
+}
+
+tw-passage ul li::before {
+    content: "∼ ";
+    font-weight: bold;
+}
+
+tw-passage ul li tw-link::before {
+    content: none;
+}
+
+.choice {
+    background-color: rgb(246, 244, 248);
+    border: 1px dotted rgba(13, 9, 31, 0.805);
+    width: fit-content;
+    padding: 1em;
+    text-align: center;
+}
+
+.enchantment-button tw-link {
+    cursor: not-allowed;
+}
+
+/***************************
+    SCROLLBARS
+***************************/
+tw-passage::-webkit-scrollbar {
+    width: 10px;
+}
+
+tw-passage::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+tw-passage::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #333, #111);
+    border-radius: 8px;
+    border: 2px solid #0a0a0a;
+}
+
+tw-passage::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--accent), #333);
+}
+
+/***************************
+    RESPONSIVE
+***************************/
+@media (max-width: 900px) {
+    tw-passage {
+        font-size: 0.8em;
+        margin: 1.5em 6%;
+    }
+}
+
+@media (max-width: 600px) {
+    tw-passage {
+        font-size: 0.6em;
+        margin: 1.2em 7%;
+    }
+    tw-story {
+        border-left-width: 0.9em;
+    }
+}
+
+@media (max-width: 420px) {
+    tw-passage {
+        font-size: 0.4em;
+        margin: 1em 8%;
+    }
+    tw-story {
+        border-left-width: 0.6em;
+    }
+}
+
+tw-passage img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1em auto;
+}
+
+tw-passage audio {
+    display: block;
+    margin: 1.5em auto;
+    width: 100%;
+    max-width: 450px;
+
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 0.5em;
+    box-shadow: 0 0 20px rgba(255,255,255,0.03);
+}</style><script role="script" id="twine-user-script" type="text/twine-javascript">document.head.insertAdjacentHTML(
+  "beforeend",
+  '<meta name="viewport" content="width=device-width, initial-scale=1">'
+);</script><tw-passagedata pid="1" name="home" tags="" position="550,275" size="100,100">(align:&quot;=&gt;&lt;=&quot;)[=
 
 [[idk|pag1]] 
 </tw-passagedata><tw-passagedata pid="2" name="pag1" tags="" position="800,225" size="100,100">[[home]] 
